@@ -2,6 +2,12 @@
 
 # 🩵 Gentle Pediatrics — Home Companion
 
+<!-- visual:start -->
+<p align="center">
+  <img src="assets/readme/card.svg" alt="gentle-pediatrics-companion — A triage-first home companion for a sick child — nine common childhood situations, a red-flag check and remedy orientation from the book Gentle Pediatrics." width="100%">
+</p>
+<!-- visual:end -->
+
 [![License: PolyForm Noncommercial 1.0.0](https://img.shields.io/badge/license-PolyForm%20Noncommercial%201.0.0-blue)](LICENSE)
 
 <!-- shot:start -->
