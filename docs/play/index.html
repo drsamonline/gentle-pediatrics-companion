@@ -3,87 +3,314 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#425848">
+<meta name="description" content="Nine acute childhood situations, the emergency signs for each, and remedy orientation from the book Gentle Pediatrics. Offline, no account, no tracking.">
+<meta name="theme-color" content="#f7fbfd">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="apple-touch-icon" href="icon.svg">
 <title>Gentle Pediatrics — Home Companion</title>
 <style>
-  :root{
-    --paper:#faf8f5; --ink:#2b2a27; --sage:#55755e; --clay:#c46849;
-    --forest:#425848; --red:#b84a39; --redink:#782619; --warnbg:#faede8;
-    --gold:#d4a337; --goldbg:#faf5e6; --line:#ded8cf; --sub:#6e675d; --green:#f1f6f2;
-  }
-  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  html,body{margin:0;padding:0}
-  body{background:var(--paper);color:var(--ink);font-family:"Noto Serif",Georgia,"Times New Roman",serif;
-       font-size:16px;line-height:1.5;padding-bottom:70px;max-width:640px;margin:0 auto}
-  header{position:sticky;top:0;z-index:20;background:var(--forest);color:#fff;padding:10px 14px;
-         display:flex;align-items:center;gap:10px;box-shadow:0 2px 10px rgba(0,0,0,.15)}
-  header .t{font-size:15px;font-weight:600}
-  header .s{font-size:10.5px;opacity:.85;letter-spacing:.08em;text-transform:uppercase}
-  header .leaf{width:24px;height:24px;flex:0 0 24px}
-  header .spacer{flex:1}
-  header button{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);color:#fff;
-                border-radius:999px;font:inherit;font-size:12.5px;padding:6px 12px;cursor:pointer}
-  main{padding:14px 14px 6px}
-  h1{font-size:21px;color:var(--forest);margin:2px 0 6px}
-  h2{font-size:17px;color:var(--forest);margin:18px 0 8px}
-  h3{font-size:15px;color:var(--clay);margin:14px 0 6px}
-  p{margin:0 0 10px}
-  .lead{font-style:italic;color:var(--sub)}
-  .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
-  .tile{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 12px;cursor:pointer;
-        display:flex;flex-direction:column;gap:6px;min-height:104px}
-  .tile:active{transform:scale(.98)}
-  .tile .ic{color:var(--clay)}
-  .tile .nm{font-size:15px;font-weight:600;color:var(--ink);line-height:1.25}
-  .tile .sb{font-size:12px;color:var(--sub);line-height:1.3}
-  .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px;margin:12px 0}
-  .card.gold{background:var(--goldbg);border-color:#ede2c2;border-left:5px solid var(--gold)}
-  .card.sage{background:var(--green);border-left:5px solid var(--forest)}
-  .strip{background:var(--warnbg);border:1px solid #ebd0c7;border-left:5px solid var(--red);color:var(--redink);
-         border-radius:10px;padding:12px 14px;margin:0 0 14px}
-  .strip h4{margin:0 0 6px;font-size:14px;color:var(--red);letter-spacing:.02em}
-  .strip ul{margin:4px 0 10px;padding-left:18px}
-  .strip li{margin:3px 0;font-size:14.5px}
-  .btn{display:block;width:100%;text-align:left;border-radius:10px;padding:13px 15px;margin:8px 0;font:inherit;
-       font-size:15.5px;cursor:pointer;background:#fff;border:1px solid var(--line);color:var(--ink)}
-  .btn:active{transform:scale(.99)}
-  .btn .sub{display:block;font-size:13px;color:var(--sub);margin-top:3px}
-  .btn .nm{font-weight:600}
-  .btn.primary{background:var(--sage);color:#fff;border-color:var(--sage);text-align:center;font-weight:600}
-  .btn.danger{background:var(--red);color:#fff;border-color:var(--red);text-align:center;font-weight:600;margin-top:0}
-  .btn.ghost{background:transparent;border-color:transparent;color:var(--sage);text-align:center;text-decoration:underline}
-  .btn.on{background:var(--green);border-color:var(--sage)}
-  .rx{border-top:4px solid var(--sage)}
-  .rx h3{margin-top:0;color:var(--forest);font-size:17px}
-  .pill{display:inline-block;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;background:var(--green);
-        color:var(--forest);border-radius:999px;padding:3px 10px;margin-bottom:8px}
-  .kv{font-size:14.5px}
-  .kv b{color:var(--forest)}
-  .foot{position:fixed;bottom:0;left:0;right:0;max-width:640px;margin:0 auto;background:rgba(250,248,245,.97);
-        backdrop-filter:blur(6px);border-top:1px solid var(--line);padding:7px 14px;font-size:10.5px;color:var(--sub);text-align:center}
-  .foot b{color:var(--red)}
-  ul{margin:6px 0 10px;padding-left:20px} li{margin:4px 0}
-  .muted{color:var(--sub);font-size:13px}
-  .back{margin:14px 0 4px}
-  .rxrow{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}
-  .rxrow:last-child{border-bottom:none}
-  .rxrow .n{font-weight:600;color:var(--forest);min-width:0}
-  .rxrow .d{font-size:13.5px;color:var(--sub);margin-top:2px}
+/* =====================================================================
+   Gentle Pediatrics — Home Companion
+   Palette, radii, shadows and type are the landing page's, so the two
+   pages read as one product. Token names are prefixed --gp- on purpose:
+   the build injects a web-kit block that sets --bg/--card/--ink/--acc
+   with !important, and unprefixed names would be overwritten by it.
+   Every text/surface pair below is a measured WCAG AA pair in BOTH
+   themes; the ratios are in the comments.
+   ===================================================================== */
+:root{
+  color-scheme: light;
+  --gp-bg:#f7fbfd; --gp-card:#ffffff;
+  --gp-ink:#1f3442;            /* on --gp-card 14.3:1 */
+  --gp-soft:#4a6376;           /* on --gp-card  6.3:1 */
+  --gp-muted:#5c7183;          /* on --gp-card  5.1:1, on --gp-bg 4.9:1 */
+  --gp-line:#e3eff6; --gp-line-strong:#cfe9f7;
+  --gp-sky:#0ea5e9; --gp-sky-deep:#026ca3;   /* as text on card 5.7:1 */
+  --gp-mint:#34d399; --gp-mint-deep:#0f7f5c; /* as text on card 5.0:1 */
+  --gp-blue-wash:#e8f5fd; --gp-mint-wash:#e8faf1;
+  --gp-danger:#b3261e; --gp-danger-strong:#8f2b18;  /* #fff on it 6.5:1 */
+  --gp-danger-ink:#7d3418;   /* red TEXT on a pale red card 8.0:1 */
+  --gp-warn-bg:#fdf1ea; --gp-warn-line:#f6ddcf; --gp-warn-ink:#7d3418;
+  --gp-shadow-sm:0 2px 8px rgba(14,80,110,.06);
+  --gp-shadow:0 10px 30px rgba(14,80,110,.09);
+  --gp-shadow-lg:0 22px 50px rgba(14,80,110,.13);
+  --gp-r:22px; --gp-r-sm:15px;
+  --gp-maxw:1120px; --gp-read:760px;
+  --gp-font:"Segoe UI", system-ui, -apple-system, "SF Pro Rounded", ui-rounded, "Trebuchet MS", "Nunito", "Helvetica Neue", Arial, sans-serif;
+  --acc:#026ca3;               /* the kit paints bare buttons with --acc */
+}
+html[data-theme="dark"]{
+  color-scheme: dark;
+  --gp-bg:#0b1620; --gp-card:#121f2b;
+  --gp-ink:#e7f1f7;            /* on --gp-card 14.6:1 */
+  --gp-soft:#b9cbd8;           /* 10.0:1 */
+  --gp-muted:#9db3c2;          /*  7.7:1 */
+  --gp-line:#1e3040; --gp-line-strong:#2a4a61;
+  --gp-sky:#38bdf8; --gp-sky-deep:#38bdf8;   /* as text on card 7.8:1 */
+  --gp-mint:#34d399; --gp-mint-deep:#34d399; /* as text on card 8.7:1 */
+  --gp-blue-wash:#0e2634; --gp-mint-wash:#0d2b24;
+  --gp-danger:#b3261e; --gp-danger-strong:#8f2b18;
+  --gp-danger-ink:#ffc7b8;   /* red TEXT on a dark red card 11.9:1 */
+  --gp-warn-bg:#241417; --gp-warn-line:#3b1f21; --gp-warn-ink:#ffc7b8; /* 11.9:1 */
+  --gp-shadow-sm:0 2px 8px rgba(0,0,0,.45);
+  --gp-shadow:0 10px 30px rgba(0,0,0,.5);
+  --gp-shadow-lg:0 22px 50px rgba(0,0,0,.55);
+  --acc:#1d6fa5;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+html,body{margin:0;padding:0}
+body{
+  min-height:100vh;
+  background:
+    radial-gradient(900px 500px at 10% -8%, #e6f6ff 0%, rgba(230,246,255,0) 62%),
+    radial-gradient(820px 520px at 96% 4%, #e6fbf2 0%, rgba(230,251,242,0) 60%),
+    var(--gp-bg);
+  background-attachment:fixed;
+  color:var(--gp-ink);
+  font-family:var(--gp-font);
+  font-size:16px; line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+html[data-theme="dark"] body{
+  background:
+    radial-gradient(900px 500px at 10% -8%, #0d2b3a 0%, rgba(13,43,58,0) 62%),
+    radial-gradient(820px 520px at 96% 4%, #0d2f26 0%, rgba(13,47,38,0) 60%),
+    var(--gp-bg);
+}
+img,svg{max-width:100%}
+a{color:var(--gp-sky-deep)}
+.skip{position:absolute;left:-9999px;top:0;background:var(--gp-card);color:var(--gp-ink);
+  padding:12px 18px;border-radius:0 0 14px 0;z-index:100}
+.skip:focus{left:0}
+
+/* ---------------------------------------------------------------- top bar */
+.topbar{position:sticky;top:0;z-index:40;backdrop-filter:blur(12px);
+  background:rgba(247,251,253,.9);border-bottom:1px solid var(--gp-line)}
+html[data-theme="dark"] .topbar{background:rgba(11,22,32,.9)}
+.bar-inner{display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  max-width:var(--gp-maxw);margin:0 auto;padding:10px 16px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0;text-decoration:none;color:inherit}
+.brand .mark{width:38px;height:38px;flex:0 0 38px;border-radius:13px;display:grid;place-items:center;
+  background:linear-gradient(150deg,var(--gp-blue-wash),var(--gp-mint-wash));border:1px solid var(--gp-line)}
+.brand .mark svg{width:24px;height:24px}
+.brandtext{display:flex;flex-direction:column;line-height:1.15;min-width:0}
+.brandtext strong{font-size:15.5px;font-weight:800;letter-spacing:-.01em;color:var(--gp-ink);white-space:nowrap}
+.brandtext small{font-size:9.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--gp-mint-deep);white-space:nowrap}
+.tools{display:flex;gap:8px;margin-left:auto}
+.navlinks{display:flex;gap:2px;order:3;width:100%;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+.navlinks::-webkit-scrollbar{display:none}
+@media (min-width:760px){
+  .bar-inner{flex-wrap:nowrap;padding:11px 22px}
+  .navlinks{order:0;width:auto;margin-left:auto;overflow:visible;padding:0}
+  .tools{margin-left:8px}
+  .brandtext strong{font-size:16.5px}
+}
+/* ---- buttons in the bar. The id in each selector is load-bearing: the build's
+   web-kit block paints button:not(.ghost):not(.tab) with var(--acc)!important,
+   and an id outranks it wherever that block lands. ------------------------- */
+#topbar button{font:inherit;cursor:pointer}
+#topbar .navlinks button{background:transparent!important;border:1px solid transparent!important;
+  color:var(--gp-soft)!important;border-radius:999px;padding:8px 13px;font-size:14px;font-weight:650;
+  white-space:nowrap;transition:background .16s ease}   /* background only: a colour
+  transition passes through a lower-contrast frame, and this is a label */
+#topbar .navlinks button:hover{background:var(--gp-blue-wash)!important;color:var(--gp-sky-deep)!important}
+#topbar .navlinks button.on{background:var(--gp-blue-wash)!important;color:var(--gp-sky-deep)!important;
+  border-color:var(--gp-line-strong)!important}
+#topbar .iconbtn{width:40px;height:40px;flex:0 0 40px;display:inline-flex;align-items:center;justify-content:center;
+  padding:0;border-radius:999px;background:var(--gp-card)!important;border:1px solid var(--gp-line)!important;
+  color:var(--gp-soft)!important;box-shadow:var(--gp-shadow-sm)}
+#topbar .iconbtn:hover{color:var(--gp-sky-deep)!important;border-color:var(--gp-line-strong)!important}
+#topbar .iconbtn svg{width:19px;height:19px}
+
+/* ------------------------------------------------------------------ shell */
+.shell{max-width:var(--gp-maxw);margin:0 auto;padding:18px 16px 96px;
+  display:grid;grid-template-columns:1fr;gap:26px}
+@media (min-width:1000px){
+  .shell{grid-template-columns:262px minmax(0,1fr);gap:34px;padding:30px 22px 40px}
+}
+.rail{display:none}
+@media (min-width:1000px){
+  .rail{display:block;position:sticky;top:92px;align-self:start;padding:14px;
+    background:var(--gp-card);border:1px solid var(--gp-line);border-radius:var(--gp-r);
+    box-shadow:var(--gp-shadow-sm)}
+}
+.railhead{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--gp-muted);margin:0 0 10px;padding-left:8px}
+#railList{display:flex;flex-direction:column;gap:2px}
+#railList .railbtn{display:block;width:100%;text-align:left;font:inherit;font-size:14px;font-weight:600;
+  padding:9px 10px;border-radius:11px;cursor:pointer;background:transparent!important;
+  border:1px solid transparent!important;color:var(--gp-soft)!important;
+  transition:background .14s ease}
+#railList .railbtn:hover{background:var(--gp-blue-wash)!important;color:var(--gp-sky-deep)!important}
+#railList .railbtn.on{background:var(--gp-mint-wash)!important;color:var(--gp-ink)!important;
+  border-color:var(--gp-line-strong)!important}
+.railfoot{margin-top:12px;padding-top:12px;border-top:1px solid var(--gp-line)}
+#railFlags{display:block;width:100%;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;
+  text-align:center;padding:10px 12px;border-radius:11px;background:var(--gp-danger)!important;
+  border:1px solid var(--gp-danger)!important;color:#fff!important}
+#railFlags:hover{background:var(--gp-danger-strong)!important;border-color:var(--gp-danger-strong)!important}
+
+#view{outline:none;max-width:var(--gp-read)}
+@media (min-width:1000px){#view{max-width:var(--gp-read)}}
+
+/* ------------------------------------------------------------------- type */
+h1{font-size:clamp(1.45rem,2.6vw,1.95rem);line-height:1.2;letter-spacing:-.015em;
+  font-weight:800;margin:0 0 10px;color:var(--gp-ink)}
+h2{font-size:1.1rem;font-weight:750;letter-spacing:-.01em;margin:26px 0 8px;color:var(--gp-ink)}
+h3{font-size:1rem;font-weight:700;margin:18px 0 6px;color:var(--gp-ink)}
+p{margin:0 0 12px}
+.lead{color:var(--gp-soft);margin:0 0 6px;font-size:1.02rem}
+.muted{color:var(--gp-muted);font-size:13.5px}
+.kicker{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--gp-sky-deep);background:var(--gp-blue-wash);border-radius:999px;padding:5px 12px;margin:0 0 10px}
+ul{margin:8px 0 12px;padding-left:20px}
+li{margin:5px 0}
+
+/* ------------------------------------------------------------------ tiles */
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0 6px}
+@media (min-width:720px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}}
+#view .tile{appearance:none;text-align:left;font:inherit;color:var(--gp-ink);cursor:pointer;
+  background:var(--gp-card)!important;border:1px solid var(--gp-line)!important;border-radius:var(--gp-r-sm);
+  padding:15px 14px;display:flex;flex-direction:column;gap:9px;min-height:122px;
+  box-shadow:var(--gp-shadow-sm);transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+#view .tile:hover{transform:translateY(-3px);box-shadow:var(--gp-shadow);border-color:var(--gp-line-strong)!important}
+#view .tile:active{transform:translateY(-1px)}
+#view .tile .ic{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;
+  background:linear-gradient(150deg,var(--gp-blue-wash),var(--gp-mint-wash));color:var(--gp-sky-deep)}
+#view .tile .ic svg{width:22px;height:22px}
+#view .tile .nm{font-size:14.5px;font-weight:700;color:var(--gp-ink)!important;line-height:1.3}
+#view .tile .sb{font-size:12.5px;color:var(--gp-muted)!important;line-height:1.35}
+
+/* ------------------------------------------------------------------ cards */
+.card{background:var(--gp-card);border:1px solid var(--gp-line);border-radius:var(--gp-r);
+  padding:16px 18px;margin:16px 0;box-shadow:var(--gp-shadow-sm)}
+.card h3{margin-top:0}
+.card.warn{background:var(--gp-warn-bg);border-color:var(--gp-warn-line);color:var(--gp-warn-ink)}
+.card.warn b{color:var(--gp-danger-ink)}
+.card.good{background:var(--gp-mint-wash);border-color:var(--gp-line-strong)}
+.card.rx{border-top:4px solid var(--gp-mint)}
+
+.strip{background:var(--gp-warn-bg);border:1px solid var(--gp-warn-line);border-left:5px solid var(--gp-danger);
+  border-radius:var(--gp-r-sm);padding:15px 17px;margin:14px 0 20px;color:var(--gp-warn-ink)}
+.strip h4{margin:0 0 8px;font-size:12.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--gp-danger-ink)}
+.strip ul{margin:4px 0 12px;padding-left:18px}
+.strip li{font-size:14.5px}
+.strip .btn{margin-bottom:0}
+
+.pill{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;
+  background:var(--gp-mint-wash);color:var(--gp-mint-deep);border:1px solid var(--gp-line-strong);
+  border-radius:999px;padding:4px 11px;margin-bottom:10px}
+.kv{font-size:14.5px}
+.kv b{color:var(--gp-ink)}
+
+/* ------------------------------------------------------------- the buttons
+   Before: every one of these was transparent. The kit's
+   button:not(.ghost):not(.tab){background:var(--acc)!important} won, no theme
+   was ever set on <html>, so --acc was undefined and the background fell back
+   to transparent — white label on a #fdf1ea card, 1.14:1, unreadable.
+   Each rule below pins background AND colour together, and each selector
+   carries an id so it outranks that block. ------------------------------ */
+#view .btn{display:block;width:100%;text-align:left;font:inherit;font-size:15px;cursor:pointer;
+  background:var(--gp-card)!important;color:var(--gp-ink)!important;border:1px solid var(--gp-line)!important;
+  border-radius:var(--gp-r-sm);padding:13px 16px;margin:10px 0;box-shadow:var(--gp-shadow-sm);
+  transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease}
+#view .btn:hover{border-color:var(--gp-line-strong)!important;box-shadow:var(--gp-shadow)}
+#view .btn:active{transform:scale(.995)}
+#view .btn .nm{display:block;font-weight:700;color:var(--gp-ink)!important}
+#view .btn .sub{display:block;font-size:13px;color:var(--gp-muted)!important;margin-top:3px}
+#view .btn.on{background:var(--gp-mint-wash)!important;border-color:var(--gp-mint)!important}
+#view .btn.on .nm{color:var(--gp-ink)!important}
+#view .btn.on .sub{color:var(--gp-soft)!important}
+
+#view .btn.danger{background:var(--gp-danger)!important;border-color:var(--gp-danger)!important;
+  color:#fff!important;text-align:center;font-weight:700;
+  box-shadow:0 10px 22px rgba(179,38,30,.26)}
+#view .btn.danger:hover{background:var(--gp-danger-strong)!important;border-color:var(--gp-danger-strong)!important}
+#view .btn.danger:active{transform:scale(.99)}
+#view .btn.ghost{background:transparent!important;border-color:transparent!important;
+  color:var(--gp-sky-deep)!important;text-align:center;text-decoration:underline;text-underline-offset:3px;
+  box-shadow:none!important;padding:12px 8px}
+#view .btn.ghost:hover{color:var(--gp-ink)!important}
+#view .btn.ghost.back{display:inline-flex;width:auto;text-align:left;padding:6px 2px;margin:0 0 10px;
+  font-size:14px;text-decoration:none;color:var(--gp-sky-deep)!important}
+#view .btn.ghost.back:hover{text-decoration:underline;color:var(--gp-ink)!important}
+
+/* ------------------------------------------------------------- remedies list */
+.rxgrid{display:grid;grid-template-columns:1fr;gap:0 26px}
+@media (min-width:820px){.rxgrid{grid-template-columns:1fr 1fr}}
+.rxrow{padding:11px 0;border-bottom:1px solid var(--gp-line)}
+.rxrow .n{font-weight:700;color:var(--gp-ink)}
+.rxrow .d{font-size:13.5px;color:var(--gp-muted);margin-top:2px}
+
+/* ----------------------------------------------------------------- footer */
+.foot{position:fixed;inset:auto 0 0 0;z-index:30;background:var(--gp-card);border-top:1px solid var(--gp-line);
+  padding:9px 16px calc(9px + env(safe-area-inset-bottom,0px));font-size:11.5px;line-height:1.45;
+  color:var(--gp-muted);text-align:center;box-shadow:0 -6px 18px rgba(14,80,110,.06)}
+.foot b{color:var(--gp-danger-ink)}
+@media (min-width:760px){
+  .foot{position:static;max-width:var(--gp-maxw);margin:4px auto 26px;border:1px solid var(--gp-line);
+    border-radius:var(--gp-r-sm);box-shadow:none;font-size:12.5px;padding:12px 18px}
+}
+
+/* ------------------------------------------------------------------- a11y */
+#view :focus-visible,.rail :focus-visible,.topbar :focus-visible{
+  outline:3px solid var(--gp-sky);outline-offset:3px;border-radius:12px}
+/* a theme switch repaints every surface at once; cross-fading those mid-flight is
+   the one moment a label can sit on a half-blended background. Switch, don't fade. */
+html.theming *,html.theming *::before,html.theming *::after{transition:none!important}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important}
+  #view .tile:hover{transform:none}
+}
+@media print{.topbar,.rail,.foot{display:none}.shell{display:block;padding:0}}
 </style>
+<script>
+/* THEME BEFORE FIRST PAINT — same mechanism and same storage key as the landing
+   page, so a reader who chose dark there gets dark here with no flash. */
+(function () {
+  try {
+    var s = localStorage.getItem("theme");
+    var d = s ? s === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+    document.documentElement.setAttribute("data-theme", d ? "dark" : "light");
+  } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
+})();
+</script>
 </head>
 <body>
-<header>
-  <svg class="leaf" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 36 C20 22 20 12 20 4" fill="none" stroke="#d4a337" stroke-width="2.4" stroke-linecap="round"/><path d="M20 26 Q8 20 6 10 Q18 14 20 26 Z" fill="#8fae97"/><path d="M20 18 Q32 12 34 4 Q22 8 20 18 Z" fill="#8fae97"/></svg>
-  <div><div class="t">Gentle Pediatrics</div><div class="s">Home Companion</div></div>
-  <div class="spacer"></div>
-  <button id="navFlags">Red flags</button>
-  <button id="navRx">Remedies</button>
-<button type="button" id="save-data" title="Download everything this app has saved on this device" style="font:inherit;color:inherit;background:transparent;border:1px solid currentColor;border-radius:6px;padding:.25em .6em;margin:.5em 0;cursor:pointer;opacity:.85">Save my data</button></header>
+<a class="skip" href="#view">Skip to content</a>
 
-<main id="view"></main>
+<header class="topbar" id="topbar">
+  <div class="bar-inner">
+    <a class="brand" id="brand" href="#" aria-label="Gentle Pediatrics, home">
+      <span class="mark" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M20 36 C20 22 20 12 20 4" fill="none" stroke="#0f7f5c" stroke-width="2.4" stroke-linecap="round"/><path d="M20 26 Q8 20 6 10 Q18 14 20 26 Z" fill="#34d399"/><path d="M20 18 Q32 12 34 4 Q22 8 20 18 Z" fill="#0ea5e9"/></svg></span>
+      <span class="brandtext"><strong>Gentle Pediatrics</strong><small>Home Companion</small></span>
+    </a>
+    <nav class="navlinks" aria-label="Sections">
+      <button type="button" id="navFlags">Red flags</button>
+      <button type="button" id="navRx">Remedies</button>
+      <button type="button" id="navAbout">About</button>
+    </nav>
+    <div class="tools">
+      <button type="button" class="iconbtn" id="themeBtn" aria-label="Switch to dark theme" title="Switch theme"><span id="themeIco" aria-hidden="true"></span></button>
+      <button type="button" class="iconbtn" id="save-data" aria-label="Save my data" title="Download everything this app has saved on this device"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="M7.5 10.5 12 15l4.5-4.5"/><path d="M4 17.5V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-1.5"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<div class="shell">
+  <aside class="rail" aria-label="Situations and quick links">
+    <p class="railhead">Situations</p>
+    <div id="railList"></div>
+    <div class="railfoot">
+      <button type="button" class="railbtn" id="railFlags">Emergency red flags</button>
+    </div>
+  </aside>
+  <main id="view" tabindex="-1"></main>
+</div>
 
 <div class="foot"><b>Not a diagnosis.</b> Homeopathy never replaces emergency care, oxygen, IV fluids, antibiotics or surgery. Confirm every remedy with a licensed clinician.</div>
 
@@ -177,23 +404,47 @@ const DOSE = "Dissolve two pellets in about four ounces (120 ml) of clean water 
 let S = {screen:"home", cond:null, pick:null};
 const $ = (h)=>document.querySelector(h);
 const view = ()=>$("#view");
-function esc(s){return s;}
+/* screen -> document title, so a desktop tab and a phone's task switcher
+   both say which page you are on */
+const TITLES = {home:"Gentle Pediatrics — Home Companion", condition:" — Gentle Pediatrics",
+  remedies:"Remedies — Gentle Pediatrics", flags:"Red flags — Gentle Pediatrics",
+  about:"About — Gentle Pediatrics"};
+
 function render(){
   view().innerHTML="";
-  ({home:vHome, condition:vCond, remedies:vRx, flags:vFlags, about:vAbout}[S.screen])();
+  ({home:vHome, condition:vCond, remedies:vRx, flags:vFlags, about:vAbout}[S.screen]||vHome)();
+  paintChrome();
   window.scrollTo(0,0);
+  const v=view(); if(v&&v.focus) v.focus({preventScroll:true});
+}
+
+/* the rail and the nav are chrome: repainted on every screen change so the
+   current situation is marked in both places */
+function paintChrome(){
+  const c = CONDITIONS.find(x=>x.id===S.cond);
+  document.title = S.screen==="condition" && c ? c.name+" — Gentle Pediatrics" : TITLES[S.screen];
+  $("#railList").innerHTML = CONDITIONS.map(x=>
+    `<button type="button" class="railbtn${S.screen==="condition"&&S.cond===x.id?" on":""}" data-c="${x.id}">${x.name}</button>`
+  ).join("");
+  $("#railList").querySelectorAll(".railbtn").forEach(b=>b.onclick=()=>{
+    S.cond=b.dataset.c; S.pick=null; S.screen="condition"; render();});
+  const mark=(el,on)=>{ if(el) el.classList.toggle("on",!!on); };
+  mark($("#navFlags"), S.screen==="flags");
+  mark($("#navRx"), S.screen==="remedies");
+  mark($("#navAbout"), S.screen==="about");
 }
 
 /* --------------------------------------------------------------- screens */
 function vHome(){
-  let tiles = CONDITIONS.map(c=>
-    `<div class="tile" data-c="${c.id}"><div class="ic">${c.icon}</div>
-       <div class="nm">${c.name}</div><div class="sb">${c.sub}</div></div>`).join("");
+  const tiles = CONDITIONS.map(c=>
+    `<button type="button" class="tile" data-c="${c.id}"><span class="ic">${c.icon}</span>
+       <span class="nm">${c.name}</span><span class="sb">${c.sub}</span></button>`).join("");
   view().innerHTML = `
+    <span class="kicker">Nine situations</span>
     <h1>What is troubling the child?</h1>
-    <p class="lead">Pick the closest situation. Each one shows its emergency signs, then the remedies that fit.</p>
+    <p class="lead">Pick the closest situation. Each one shows its emergency signs first, then the remedies that fit.</p>
     <div class="grid">${tiles}</div>
-    <div class="card gold">
+    <div class="card warn">
       <p style="margin:0"><b>Before any remedy:</b> if the child is struggling to breathe, drowsy, floppy, or has a rash that does not fade under a glass — call your local emergency number now. Homeopathy never replaces emergency care.</p>
     </div>
     <button class="btn ghost" id="about">About this app &amp; its limits</button>`;
@@ -205,25 +456,29 @@ function vHome(){
 function vCond(){
   const c = CONDITIONS.find(x=>x.id===S.cond);
   view().innerHTML = `
+    <button class="btn ghost back" id="home">← All situations</button>
+    <span class="kicker">Emergency check</span>
     <h1>${c.name}</h1>
     <div class="strip">
       <h4>Call for help now if:</h4>
       <ul>${c.flags.map(f=>`<li>${f}</li>`).join("")}</ul>
-      <button class="btn danger" id="em">Yes \u2014 one of these applies</button>
+      <button type="button" class="btn danger" id="em">Yes — one of these applies</button>
     </div>
     <h2>Which picture fits best?</h2>
-    <p class="muted">Tap the single description closest to the child. If none fits, or you are unsure, do not prescribe \u2014 speak to a clinician.</p>
+    <p class="muted">Tap the single description closest to the child. If none fits, or you are unsure, do not prescribe — speak to a clinician.</p>
     <div id="opts"></div>
     <div id="rx"></div>
     <div class="card">
-      <h3 style="margin-top:0">Stop and get help if:</h3>
+      <h3>Stop and get help if:</h3>
       <ul>${c.watch.map(w=>`<li>${w}</li>`).join("")}</ul>
     </div>
-    <button class="btn ghost back" id="home">\u2190 All situations</button>`;
+    <button class="btn ghost back" id="home2">← All situations</button>`;
   const opts = $("#opts");
   c.opts.forEach(([desc,key])=>{
     const b=document.createElement("button");
+    b.type="button";
     b.className="btn"+(S.pick===key?" on":"");
+    b.setAttribute("aria-pressed", S.pick===key ? "true" : "false");
     b.innerHTML=`<span class="nm">${R[key].short}</span><span class="sub">${desc}</span>`;
     b.onclick=()=>{S.pick=key; render();};
     opts.appendChild(b);
@@ -232,66 +487,98 @@ function vCond(){
     const r=R[S.pick];
     $("#rx").innerHTML=`
       <div class="card rx">
-        <span class="pill">Gentle orientation \u00b7 confirm with a clinician</span>
+        <span class="pill">Gentle orientation · confirm with a clinician</span>
         <h3>${r.n}</h3>
         <p class="kv"><b>Key picture.</b> ${r.k}</p>
-        <p class="kv"><b>Modalities.</b> ${r.w}</p>
+        <p class="kv" style="margin-bottom:0"><b>Modalities.</b> ${r.w}</p>
         <h3>Dose (from the book)</h3>
         <p class="muted" style="margin:0">${DOSE}</p>
       </div>
-      <div class="card gold"><p style="margin:0"><b>Reassess after a short while.</b> If the child is clearly better, stop and let it work. If there is no change, or the child gets worse, or a red flag appears \u2014 stop the remedy and seek medical care.</p></div>`;
+      <div class="card warn"><p style="margin:0"><b>Reassess after a short while.</b> If the child is clearly better, stop and let it work. If there is no change, or the child gets worse, or a red flag appears — stop the remedy and seek medical care.</p></div>`;
   }
   $("#em").onclick=()=>{S.screen="flags"; render();};
   $("#home").onclick=()=>{S.screen="home"; render();};
+  $("#home2").onclick=()=>{S.screen="home"; render();};
 }
 
 function vRx(){
-  const rows = Object.keys(R).map(k=>`<div class="rxrow"><div><div class="n">${R[k].n}</div>
-      <div class="d">${R[k].short}</div></div></div>`).join("");
-  view().innerHTML=`<h1>Remedies in this book</h1>
+  const rows = Object.keys(R).map(k=>`<div class="rxrow"><div class="n">${R[k].n}</div>
+      <div class="d">${R[k].short}</div></div>`).join("");
+  view().innerHTML=`<span class="kicker">Keynotes index</span>
+    <h1>Remedies in this book</h1>
     <p class="lead">The twenty remedies used in <em>Gentle Pediatrics</em>, with the one-line picture that separates each.</p>
-    ${rows}
-    <div class="card gold"><p style="margin:0">This is a keynotes index, not a prescribing guide. Match the whole child, and confirm with a licensed clinician.</p></div>
-    <button class="btn ghost back" id="home">\u2190 Back</button>`;
+    <div class="rxgrid">${rows}</div>
+    <div class="card warn"><p style="margin:0">This is a keynotes index, not a prescribing guide. Match the whole child, and confirm with a licensed clinician.</p></div>
+    <button class="btn ghost back" id="home">← Back</button>`;
   $("#home").onclick=()=>{S.screen="home"; render();};
 }
 
 function vFlags(){
   view().innerHTML=`
-    <h1>Red flags \u2014 go straight to emergency care</h1>
+    <span class="kicker">Red flags</span>
+    <h1>Go straight to emergency care</h1>
     <p class="lead">Memorise these. If any is present, call your local emergency number (108 / 112 in India; 999 UK; 911 US). Do not give a remedy first.</p>
     <div class="strip"><ul style="margin:0">${GENERAL.map(f=>`<li>${f}</li>`).join("")}</ul></div>
-    <div class="card sage"><p style="margin:0"><b>The glass test.</b> Press a clear glass firmly on the spots. If they fade, the rash usually blanches and is rarely dangerous. If they stay dark, treat it as an emergency and call for help at once.</p></div>
-    <button class="btn danger" id="call">\u260e\ufe0f  Call emergency services</button>
-    <button class="btn ghost back" id="home">\u2190 Back</button>`;
+    <div class="card good"><p style="margin:0"><b>The glass test.</b> Press a clear glass firmly on the spots. If they fade, the rash usually blanches and is rarely dangerous. If they stay dark, treat it as an emergency and call for help at once.</p></div>
+    <button type="button" class="btn danger" id="call">☎️ Call emergency services</button>
+    <button class="btn ghost back" id="home">← Back</button>`;
   $("#call").onclick=()=>{location.href="tel:112";};
   $("#home").onclick=()=>{S.screen="home"; render();};
 }
 
 function vAbout(){
   view().innerHTML=`
+    <span class="kicker">About</span>
     <h1>About this app</h1>
-    <div class="card sage"><p style="margin:0">A companion to <b>Gentle Pediatrics: A Practical Homeopathic Companion</b> by Dr. Sohil Momin, B.H.M.S. It turns the book's red-flag boxes and remedy cards into a quick, offline tool for a parent at the cot side.</p></div>
+    <div class="card good"><p style="margin:0">A companion to <b>Gentle Pediatrics: A Practical Homeopathic Companion</b> by Dr. Sohil Momin, B.H.M.S. It turns the book's red-flag boxes and remedy cards into a quick, offline tool for a parent at the cot side.</p></div>
     <h2>How to use it</h2>
     <ul>
-      <li>Pick the situation. Read the emergency signs at the top \u2014 if one applies, call for help.</li>
+      <li>Pick the situation. Read the emergency signs at the top — if one applies, call for help.</li>
       <li>Tap the picture closest to the child to see the remedy, its keynotes and the dose from the book.</li>
-      <li>Reassess after a short while. No change, or worse, or a new red flag \u2014 stop and seek care.</li>
+      <li>Reassess after a short while. No change, or worse, or a new red flag — stop and seek care.</li>
     </ul>
     <h2>What it will not do</h2>
     <ul>
       <li>It does not diagnose, and it never replaces emergency care, oxygen, IV fluids, antibiotics or surgery.</li>
       <li>It is not a vaccine and does not prevent infection.</li>
-      <li>It does not cover every illness \u2014 only the nine acute situations in the book.</li>
+      <li>It does not cover every illness — only the nine acute situations in the book.</li>
     </ul>
     <h2>Honest limits</h2>
     <p>Homeopathy's evidence base is contested in modern clinical research. This is an educational aid, not a regulated medical device. Clinical vignettes in the book are composite teaching cases. Always consult a licensed clinician for individual care. Offline, no account, nothing stored or sent.</p>
-    <button class="btn ghost back" id="home">\u2190 Back</button>`;
+    <button class="btn ghost back" id="home">← Back</button>`;
   $("#home").onclick=()=>{S.screen="home"; render();};
 }
 
+/* ----------------------------------------------------------------- chrome */
+const SUN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4 17 7M7 17l-1.6 1.6"/></svg>';
+const MOON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>';
+
+function paintThemeBtn(){
+  const dark = document.documentElement.getAttribute("data-theme")==="dark";
+  const b=$("#themeBtn"); if(!b) return;
+  $("#themeIco").innerHTML = dark ? SUN : MOON;
+  b.setAttribute("aria-label", dark ? "Switch to light theme" : "Switch to dark theme");
+  b.setAttribute("title", dark ? "Light theme" : "Dark theme");
+  const m=document.querySelector('meta[name="theme-color"]');
+  if(m) m.setAttribute("content", dark ? "#0b1620" : "#f7fbfd");
+}
+$("#themeBtn").onclick=()=>{
+  const root = document.documentElement;
+  const dark = root.getAttribute("data-theme")==="dark";
+  root.classList.add("theming");
+  root.setAttribute("data-theme", dark ? "light" : "dark");
+  try{ localStorage.setItem("theme", dark ? "light" : "dark"); }catch(e){}
+  paintThemeBtn();
+  setTimeout(()=>root.classList.remove("theming"), 240);
+};
+paintThemeBtn();
+
 $("#navFlags").onclick=()=>{S.screen="flags"; render();};
 $("#navRx").onclick=()=>{S.screen="remedies"; render();};
+$("#navAbout").onclick=()=>{S.screen="about"; render();};
+$("#railFlags").onclick=()=>{S.screen="flags"; render();};
+$("#brand").onclick=(e)=>{e.preventDefault(); S.screen="home"; S.pick=null; render();};
+
 render();
 if("serviceWorker" in navigator){window.addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{});});}
 </script>

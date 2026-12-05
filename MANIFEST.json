@@ -15,10 +15,10 @@
       "at": "2026-11-10T13:42:09Z"
     },
     "docs/play/index.html": {
-      "sha": "d719d62581e5826fdeac16ccbe8189516dc75afe",
-      "producer": "bootstrap@2026-11-04",
-      "class": "generated",
-      "at": "2026-11-04T20:04:42Z"
+      "sha": "ad2a40f85cc4e066bd851db9dbff75beeaaaf643",
+      "producer": "hand@2026-12-05-ui",
+      "class": "agent",
+      "at": "2026-12-05T05:39:36Z"
     },
     ".github/workflows/build-apps.yml": {
       "sha": "84afbaf8b93d8b9815b7bea690d096d507c5d06c",
@@ -31,7 +31,13 @@
       "producer": "audit-2026-11-11",
       "class": "agent",
       "at": "2026-11-10T18:49:12Z"
+    },
+    "docs/shot.png": {
+      "sha": "ed028e418481fa305b5095479bc6f85b764cfebd",
+      "producer": "hand@2026-12-05-ui",
+      "class": "agent",
+      "at": "2026-12-05T05:39:36Z"
     }
   },
-  "updated": "2026-11-10T18:49:12Z"
+  "updated": "2026-12-05T05:39:36Z"
 }
