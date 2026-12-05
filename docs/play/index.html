@@ -246,6 +246,35 @@ li{margin:5px 0}
 .rxrow .n{font-weight:700;color:var(--gp-ink)}
 .rxrow .d{font-size:13.5px;color:var(--gp-muted);margin-top:2px}
 
+/* ---------------------------------------------------------------- support
+   The landing page's "Support the work" block, rebuilt in the app's own
+   tokens: same destinations, same one-line pitch, nothing else. It sits at
+   the end of About — the app's equivalent of the bottom of that page. */
+.support{margin:28px 0 6px;padding-top:20px;border-top:1px solid var(--gp-line);
+  scroll-margin-top:124px}   /* clears the sticky bar when the home link jumps here */
+@media (min-width:760px){.support{scroll-margin-top:88px}}
+.support h2{margin:0 0 8px}
+.support .say{color:var(--gp-soft);font-size:14.5px;margin:0 0 14px;max-width:52ch}
+.supplist{display:grid;grid-template-columns:1fr;gap:8px}
+@media (min-width:600px){.supplist{grid-template-columns:1fr 1fr}}
+.sup{display:flex;align-items:center;gap:10px;min-width:0;padding:11px 13px;border-radius:12px;
+  background:var(--gp-card)!important;border:1px solid var(--gp-line)!important;
+  color:var(--gp-ink)!important;text-decoration:none;box-shadow:var(--gp-shadow-sm);
+  transition:border-color .16s ease,transform .16s ease}
+a.sup:hover{border-color:var(--gp-line-strong)!important;transform:translateY(-1px);text-decoration:none}
+.sup .lab{display:block;font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--gp-muted)!important}
+.sup .val{display:block;font-size:14px;font-weight:650;color:var(--gp-ink)!important;
+  overflow-wrap:anywhere}
+.sup .val.id{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13.5px;
+  user-select:all}
+.sup.upi{cursor:default}
+#copyUpi{font:inherit;font-size:12px;font-weight:700;margin-left:auto;cursor:pointer;white-space:nowrap;
+  background:var(--gp-blue-wash)!important;border:1px solid var(--gp-line-strong)!important;
+  color:var(--gp-sky-deep)!important;border-radius:999px;padding:5px 11px}
+#copyUpi:hover{border-color:var(--gp-sky)!important}
+.supnote{color:var(--gp-muted);font-size:12px;margin:10px 0 0}
+
 /* ----------------------------------------------------------------- footer */
 .foot{position:fixed;inset:auto 0 0 0;z-index:30;background:var(--gp-card);border-top:1px solid var(--gp-line);
   padding:9px 16px calc(9px + env(safe-area-inset-bottom,0px));font-size:11.5px;line-height:1.45;
@@ -416,6 +445,11 @@ function render(){
   paintChrome();
   window.scrollTo(0,0);
   const v=view(); if(v&&v.focus) v.focus({preventScroll:true});
+  if (S.jumpSupport) {
+    S.jumpSupport = false;
+    const sup = document.querySelector(".support");
+    if (sup) sup.scrollIntoView({block:"start"});
+  }
 }
 
 /* the rail and the nav are chrome: repainted on every screen change so the
@@ -434,6 +468,25 @@ function paintChrome(){
   mark($("#navAbout"), S.screen==="about");
 }
 
+/* The UPI id is the one thing here a reader may want to paste elsewhere. The
+   clipboard API needs a secure context, which a page opened from the file system
+   is not, so the fallback selects the text and says so rather than silently
+   doing nothing. */
+function copyUpi(btn){
+  const id = "drsohilboi@ybl";
+  const reset = (msg) => { btn.textContent = msg; setTimeout(()=>{btn.textContent="Copy";}, 2400); };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(id).then(()=>reset("Copied"), ()=>{
+      selectUpi(); reset("Selected \u2014 press Ctrl/\u2318 + C");
+    });
+  } else { selectUpi(); reset("Selected \u2014 press Ctrl/\u2318 + C"); }
+}
+function selectUpi(){
+  const el = document.getElementById("upiId"); if (!el) return;
+  const r = document.createRange(); r.selectNodeContents(el);
+  const sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+}
+
 /* --------------------------------------------------------------- screens */
 function vHome(){
   const tiles = CONDITIONS.map(c=>
@@ -447,10 +500,12 @@ function vHome(){
     <div class="card warn">
       <p style="margin:0"><b>Before any remedy:</b> if the child is struggling to breathe, drowsy, floppy, or has a rash that does not fade under a glass — call your local emergency number now. Homeopathy never replaces emergency care.</p>
     </div>
-    <button class="btn ghost" id="about">About this app &amp; its limits</button>`;
+    <button class="btn ghost" id="about">About this app &amp; its limits</button>
+    <button class="btn ghost" id="supportLink">Support this work</button>`;
   view().querySelectorAll(".tile").forEach(t=>t.onclick=()=>{
     S.cond=t.dataset.c; S.pick=null; S.screen="condition"; render();});
   $("#about").onclick=()=>{S.screen="about"; render();};
+  $("#supportLink").onclick=()=>{S.screen="about"; S.jumpSupport=true; render();};
 }
 
 function vCond(){
@@ -545,8 +600,34 @@ function vAbout(){
     </ul>
     <h2>Honest limits</h2>
     <p>Homeopathy's evidence base is contested in modern clinical research. This is an educational aid, not a regulated medical device. Clinical vignettes in the book are composite teaching cases. Always consult a licensed clinician for individual care. Offline, no account, nothing stored or sent.</p>
+
+    <div class="support">
+      <h2>Support the work</h2>
+      <p class="say">One person's work: no company, no ads, no tracking, no paid tier. If this saved you an afternoon, a contribution keeps the next one coming — any amount, or none.</p>
+      <div class="supplist">
+        <div class="sup upi">
+          <span><span class="lab">UPI · India</span><span class="val id" id="upiId">drsohilboi@ybl</span></span>
+          <button type="button" id="copyUpi">Copy</button>
+        </div>
+        <a class="sup" href="https://github.com/sponsors/drsamonline" target="_blank" rel="noopener noreferrer">
+          <span><span class="lab">GitHub Sponsors</span><span class="val">github.com/sponsors/drsamonline</span></span></a>
+        <a class="sup" href="https://ko-fi.com/matneo" target="_blank" rel="noopener noreferrer">
+          <span><span class="lab">Ko-fi</span><span class="val">ko-fi.com/matneo</span></span></a>
+        <a class="sup" href="https://paypal.me/drsohilmomin?locale.x=en_GB&amp;country.x=IN" target="_blank" rel="noopener noreferrer">
+          <span><span class="lab">PayPal</span><span class="val">paypal.me/drsohilmomin</span></span></a>
+        <a class="sup" href="https://www.amazon.com/stores/author/B08ZT331LY/allbooks" target="_blank" rel="noopener noreferrer">
+          <span><span class="lab">The books</span><span class="val">Amazon author store</span></span></a>
+        <a class="sup" href="https://drsamonline.github.io/" target="_blank" rel="noopener noreferrer">
+          <span><span class="lab">All projects</span><span class="val">drsamonline.github.io</span></span></a>
+        <a class="sup" href="mailto:sohilmomin2000@gmail.com">
+          <span><span class="lab">Email</span><span class="val">sohilmomin2000@gmail.com</span></span></a>
+      </div>
+      <p class="supnote">These open in your browser. Until you tap one, nothing is sent and nothing in the app changes.</p>
+    </div>
+
     <button class="btn ghost back" id="home">← Back</button>`;
   $("#home").onclick=()=>{S.screen="home"; render();};
+  $("#copyUpi").onclick=()=>copyUpi($("#copyUpi"));
 }
 
 /* ----------------------------------------------------------------- chrome */
