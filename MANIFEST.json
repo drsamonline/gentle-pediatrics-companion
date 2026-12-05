@@ -15,10 +15,10 @@
       "at": "2026-11-10T13:42:09Z"
     },
     "docs/play/index.html": {
-      "sha": "ad2a40f85cc4e066bd851db9dbff75beeaaaf643",
-      "producer": "hand@2026-12-05-ui",
+      "sha": "49ff8b2975b9cd6a6732980867c665076406ac31",
+      "producer": "hand@2026-12-05-support",
       "class": "agent",
-      "at": "2026-12-05T05:39:36Z"
+      "at": "2026-12-05T05:49:39Z"
     },
     ".github/workflows/build-apps.yml": {
       "sha": "84afbaf8b93d8b9815b7bea690d096d507c5d06c",
@@ -39,5 +39,5 @@
       "at": "2026-12-05T05:39:36Z"
     }
   },
-  "updated": "2026-12-05T05:49:27Z"
+  "updated": "2026-12-05T05:49:39Z"
 }
