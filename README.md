@@ -4,7 +4,7 @@
 
 <!-- visual:start -->
 <p align="center">
-  <img src="assets/readme/card.svg" alt="gentle-pediatrics-companion — A triage-first home companion for a sick child — nine common childhood situations, a red-flag check and remedy orientation from the book Gentle Pediatrics." width="100%">
+  <img src="assets/readme/card.svg" alt="gentle-pediatrics-companion: A triage-first home companion for a sick child - nine common childhood situations, a red-flag check and remedy orientation from the book Gentle Pediatrics." width="100%">
 </p>
 <!-- visual:end -->
 
